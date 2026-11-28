@@ -37,10 +37,10 @@ private _column = [];
 // Sort by y (top to bottom).
 private _positions = _column apply {[ctrlPosition _x select 1, ctrlPosition _x]};
 _positions sort true;
-((_positions select (count _positions - 1)) select 1) params ["_buttonX", "_buttonY", "_buttonW", "_buttonH"];
+((_positions select -1) select 1) params ["_buttonX", "_buttonY", "_buttonW", "_buttonH"];
 private _step = _buttonH * 1.1;
 if (count _positions > 1) then {
-    _step = _buttonY - ((_positions select (count _positions - 2)) select 0);
+    _step = _buttonY - ((_positions select -2) select 0);
 };
 
 private _button = _display ctrlCreate ["RscButtonMenu", -1];

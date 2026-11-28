@@ -19,6 +19,6 @@ if (!hasInterface) exitWith {};
 
 params [["_parent", displayNull]];
 if (isNull _parent) then {
-    _parent = allDisplays select (count allDisplays - 1);
+    _parent = allDisplays select -1;
 };
 _parent createDisplay QGVAR(MicTest);
