@@ -4,6 +4,8 @@ Radio and voice communications for Arma 3, with voice built in. No TeamSpeak, no
 
 YARD is a modified version of ACRE2 and keeps its API, so missions and mods made for ACRE2 work with it. **Don't load YARD and ACRE2 together.**
 
+YARD is tested on Windows and Linux with Proton.
+
 Requires **CBA A3**.
 
 ## Features
@@ -41,3 +43,5 @@ The radios, signal simulation and gameplay are ACRE2's. Your ACRE2 missions, set
 - Source and issues: [github.com/BrettMayson/yard](https://github.com/BrettMayson/yard)
 
 YARD is based on ACRE2 by the ACRE2 Team (IDI-Systems), and is not affiliated with or endorsed by them. Licensed under the GNU GPL v3.
+
+Want to play with YARD? You can check out my community [Synixe Contractors](https://synixe.contractors)

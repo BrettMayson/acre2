@@ -6,6 +6,13 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-11-29
+
+### Fixed
+
+- Push-to-talk and the microphone mute key didn't work in spectator.
+- The YARD Voice page on the map was added again after every respawn.
+
 ## [3.0.0] - 2026-11-28
 
 First release of YARD, based on ACRE2 2.14.0.
