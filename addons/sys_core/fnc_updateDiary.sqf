@@ -18,12 +18,21 @@
 
 if (isNull player) exitWith {};
 
-// Diary pages belong to the unit: recreate after respawn or switching units.
+// Diary pages belong to the unit: pick up the page again after respawn or switching units.
 if (GVAR(diaryUnit) isNotEqualTo player) then {
     if !(player diarySubjectExists QGVAR(voice)) then {
         player createDiarySubject [QGVAR(voice), localize LSTRING(diary_subject)];
     };
-    GVAR(diaryRecord) = player createDiaryRecord [QGVAR(voice), [localize LSTRING(diary_title), ""]];
+    // Records carry over to the new unit on respawn: reuse one rather than adding another.
+    private _records = (player allDiaryRecords QGVAR(voice)) apply {_x select 8};
+    if (_records isEqualTo []) then {
+        GVAR(diaryRecord) = player createDiaryRecord [QGVAR(voice), [localize LSTRING(diary_title), ""]];
+    } else {
+        GVAR(diaryRecord) = _records deleteAt 0;
+        {
+            player removeDiaryRecord [QGVAR(voice), _x];
+        } forEach _records;
+    };
     GVAR(diaryUnit) = player;
 };
 
